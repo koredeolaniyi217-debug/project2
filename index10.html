@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>school tellar</title>
+
+    <!-- font awesome cdn link -->
+    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.6.0/css/font-awesome.min.css">
+ 
+    <!-- custom css file link -->
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=poppins:wgt@100;200;300;400;500;600;700&display=wrap');
+   
+    :root{
+            --green:#16a085;
+            --black: #444;
+            --light-color: #777;
+            --box-shadow: .5rem .5rem 0 rgba(22, 160, 133, .2);
+            --text-shadow: .4rem .4rem 0 rgba(0, 0, 0, .2);
+            --border: .2rem solid var(--green);
+        }
+
+       *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif;
+                outline: none;
+                border: none;
+                text-transform: capitalize;
+                transition: all .2s ease-out;
+                text-decoration: none;
+            }
+            html{
+        scroll-behavior: smooth;
+        font-size: 50%;
+        overflow-x: hidden;
+        scroll-padding-top: 7rem;
+    }
+    
+    section{
+        padding: 2rem 9%;
+    }
+
+    section:nth-child(even){
+        background: #f5f5f5;
+    }
+
+    
+    .heading{
+        text-align: center;
+        padding-bottom: 2rem;
+        text-shadow: var(--text-shadow);
+        text-transform: uppercase;
+        color: var(--black);
+        font-size: 5rem;
+        letter-spacing: .4rem;
+    }
+
+    .heading span{
+        text-transform: uppercase;
+        color: var(--green);
+    }
+    .btn{
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 5rem;
+        padding-left: 1rem;
+        border: var(--border);
+        border-radius: 5rem;
+        box-shadow: var(--box-shadow);
+        color: var(--green);
+        cursor: pointer;
+        font-size: 1.7rem;
+        background: #fff;
+    }
+
+    .btn span{
+        padding: .7rem 1rem;
+        border-radius: .5rem;
+        background: var(--green);
+        color: #fff;
+        margin-left: .5rem;
+    } 
+
+    .btn:hover{
+        background: var(--green);
+        color: #fff;
+    }
+
+    .btn:hover span{
+        color: var(--green);
+        background: #fff;
+        margin-left: 1rem;
+    }
+
+    .header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .1);
+        padding: 2rem 9%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+    .header .logo{
+        color: var(--black);
+        font-size: 2.5rem;
+     }
+    .header .logo i{
+        color: var(--green);
+    }
+    .header .navbar a{
+        font-size: 1.7rem;
+        color: var(--light-color);
+        margin-left: 2rem;
+    } 
+    .header .navbar a:hover {
+        color: var(--green);
+    }
+
+    .home{
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        padding-top: 10rem;
+    }
+
+    .home .image{
+        flex: 1 1 45rem;
+    }
+
+    .home .image{
+    width: 100%;    
+    }
+
+    .home .content{
+        flex: 1 1 45rem;
+    }
+
+    .home .content h3{
+        font-size: 4.5rem;
+        color:  var(--black);
+        line-height: 1.8;
+        text-shadow: var(--text-shadow);
+    }
+
+    .home .content p{
+        font-size: 1.7rem;
+        color:  var(--light-color);
+        line-height: 1.8;
+        padding: 1rem 0;
+    }
+    .icons-container{
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: repeat(auto-fit,minmax(20rem, 1fr));
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+        .icons-container .icons{
+            border: var(--border);
+            box-shadow: var(--box-shadow);
+            border-radius: .5rem;
+            text-align: center;
+            padding: 2.5rem;
+        }
+
+        .icons-container .icons i{
+            font-size: 4.5rem;
+            color: var(--green);
+            padding-bottom: .7rem;
+        }
+
+        .icons-container .icons h3{
+            font-size: 4.5rem;
+            color: var(--black);
+            padding: .5rem 0;
+            text-shadow: var(--text-shadow);
+        }
+        .icons-container .icons p{
+            font-size: 1.7rem;
+            color: var(--light-color);
+        }
+
+        .services .box-container{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr));
+            gap: 2rem;
+        }
+
+        .services .box-container .box{
+            background: #fff;
+            border-radius: .5rem;
+            box-shadow:  var(--box-shadow);
+            border: var(--border);
+            padding: 2.5rem;
+        }
+
+        .services .box-container .box i{
+            color: var(green);
+            font-size: 5rem;
+            padding-bottom: .3rem;
+        }
+
+        .services .box-container .box h3{
+            color: var(--black);
+            font-size: 2.5rem;
+            padding: 1rem 0;
+        }
+
+        .services .box-container .box p{
+            color: var(--light-color);
+            font-size: 1.4rem;
+            line-height: 2;
+        }
+
+
+        .about .row{
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .about .row .image{
+            flex:1 1 45rem;
+        }
+
+        .about .row .image img{
+            width: 100%;
+        }
+
+        .about .row .content{
+            flex:1 1 45rem;
+         }
+
+         .about .row .content h3{
+            color: var(--black);
+            text-shadow: var(--text-shadow);
+            font-size: 4rem;
+            line-height: 1.8;
+         } 
+
+         .about .row .content p{
+            color: var(--light-color);
+            padding: 1rem 0;
+            font-size: 1.5rem;
+            line-height: 1.8;
+         } 
+
+
+        .doctors .box-container{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr));
+            gap: 1rem;
+         }
+
+    .doctors .box-container .box{
+        text-align: center;
+        background: #fff;
+        border-radius: .5rem;
+        border: var(--border);
+        box-shadow: var(--box-shadow);
+        padding: 2rem;
+    }
+
+    .doctors .box-container .box img{
+        height: 15rem;
+        border: var(--border);
+        border-radius: 1.5rem;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .doctors .box-container .box h3{
+        color: var(--black);
+        font-size: 2.5rem;
+    }
+
+    .doctors .box-container .box span{
+        color: var(--green);
+        font-size: 1.5rem;
+    }
+
+    .doctors .box-container .box .share{
+        padding-top: 2rem;
+    }
+
+    .doctors .box-container .box .share a{
+        height: 5rem;
+        width: 5rem;
+        line-height: 4.5rem;
+        font-size: 2rem;
+        color: var(--green);
+        border-radius: .5rem;
+        border: var(--border);
+        margin: .5rem;
+    }
+
+    .doctors .box-container .box .share a:hover{
+        background: var(--green);
+        color: #fff;
+        box-shadow: var(--box-shadow);
+    }
+
+
+    .book .row{
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .book .row .image{
+        flex:1 1 45rem; 
+    }
+
+    .book .row .image img{
+        width: 100%;
+    }
+
+    .book .row form{
+        flex: 1 1 45rem;
+        background: #fff;
+        border: var(--border);
+        text-shadow: var(--text-shadow);
+        text-align: center;
+        padding: 2rem;
+        border-radius: .5rem;
+    }
+
+    .book .row form h3{
+        color: var(--black);
+        padding-bottom: 1rem;
+        font-size: 3rem;
+    }
+
+    .book .row form .box{
+        width: 100%;
+        margin: 7rem 0;
+        border-radius: .5rem;
+        border: var(--border);
+        font-size: 1.6rem;
+        color: var(--black);
+    }
+    </style>
+
+    </head>
+
+    <body>
+
+    <!-- header section starts -->
+
+        <header class="header">
+
+            <a href="#" class="logo"> <i class="fas fa-heartbeat"></i> medcare. </a>
+
+            <nav class="navbar">
+                <a href="#home">Home</a>
+                
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#doctors">Doctors</a>
+                <a href="#book">Book</a>
+                <a href="#review">Review</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+        </header>
+
+    <!-- header section ends -->
+
+    <!-- home section starts -->
+
+        <section class="home" id="home">
+
+            <div class="image">
+                <img src="./pictures/d.jpg" alt="">
+            </div>
+
+            <div class="content">
+                <h3>stay safe,stay healthy</h3>
+                <p>Lorem ipiosum coreil amet sit consecteuur elit. Rem sed vero est laborium</p>
+                <a href="#" class="btn"> contact us <span class="fa fa-chevron-right"></span> </a>
+            </div>
+
+        </section>
+    
+    <!-- home section ends -->
+
+        <!-- icons section starts -->
+
+        <section class="icons-container">
+
+
+            <div class="icons">
+                <i class="fa fa-user-md"></i>
+                <h3>140+</h3>
+                <p>doctors at work</p>
+            </div>
+
+            <div class="icons">
+                <i class="fa fa-users"></i>
+                <h3>1040+</h3>
+                <p>satisfied patients</p>
+            </div>
+
+            <div class="icons">
+                <i class="fa fa-procedures"></i>
+                <h3>500+</h3>
+                <p>bed facility</p>
+            </div>
+
+            <div class="icons">
+                <i class="fa fa-hospital"></i>
+                <h3>80+</h3>
+                <p>available hospital</p>
+            </div>
+
+
+        </section>
+
+        
+        <!-- icons section ends -->
+
+        <!-- services section starts -->
+
+        <section class="services" id="services">
+
+            <h1 class="heading"> our <span>services</span> </h1>
+
+            <div class="box-container">
+
+                <div class="box">
+                    <i class="fa fa-notes-medical"></i>
+                    <h3>free checkups</h3>
+                    <p>loremipisum coleriops amet, adisacting elit.Ad, omis</p>
+                    <a href="#" class="btn"> learn more <span class="fa fa-chevron-right"></span> </a>
+                </div>
+
+                <div class="box">
+                    <i class="fa fa-ambulance"></i>
+                    <h3>24/7 ambulance</h3>
+                    <p>loremipisum coleriops amet, adisacting elit.Ad, omis</p>
+                    <a href="#" class="btn"> learn more <span class="fa fa-chevron-right"></span> </a>
+                </div>
+
+                <div class="box">
+                    <i class="fa fa-user-md"></i>
+                    <h3>expert doctors</h3>
+                    <p>loremipisum coleriops amet, adisacting elit.Ad, omis</p>
+                    <a href="#" class="btn"> learn more <span class="fa fa-chevron-right"></span> </a>
+                </div>
+
+                <div class="box">
+                    <i class="fa fa-pills"></i>
+                    <h3>medicines</h3>
+                    <p>loremipisum coleriops amet, adisacting elit.Ad, omis</p>
+                    <a href="#" class="btn"> learn more <span class="fa fa-chevron-right"></span> </a>
+                </div>
+
+                <div class="box">
+                    <i class="fa fa-procedure"></i>
+                    <h3>bed facility</h3>
+                    <p>loremipisum coleriops amet, adisacting elit.Ad, omis</p>
+                    <a href="#" class="btn"> learn more <span class="fa fa-chevron-right"></span> </a>
+                </div>
+
+                <div class="box">
+                    <i class="fa fa-heartbeat"></i>
+                    <h3>total care</h3>
+                    <p>loremipisum coleriops amet, adisacting elit.Ad, omis</p>
+                    <a href="#" class="btn"> learn more <span class="fa fa-chevron-right"></span> </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- services section ends-->
+
+        <!-- about section starts -->
+
+        <section class="about" id="about">
+
+            <h1 class="heading"> about <span>us</span> </h1>
+            <div class="row">
+
+                <div class="image">
+                    <img src="./pictures/doc2.jpg" alt="">
+                </div>
+                <div class="content">
+                    <h3>we take care of your healthy life</h3>
+                    <p>Lorem iopiosum dolorv sit ames,
+                    ipsum fosum anesoda et culpa ser dago face sout dar eset dacr, gao fat imet.</p>
+                    <p>Lorem enet ras dob tac etoy</p>
+                    <a href="#" class="btn">  learn more <span class="fa fa-chevron-right"></span> </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- about section ends -->
+
+        <!-- doctor section starts -->
+
+        <section class="doctors" id="doctors">
+
+        <h1 class="heading"> our <span>doctors</span> </h1>
+        
+        <div class="box-container">
+
+        <div class="box">
+            <img src="./pictures/" alt="">
+            <h3>john david</h3>
+            <span>expert doctors</span>
+            <div class="share">
+                <a href="#" class="fa fa-facebook"></a>
+                <a href="#" class="fa fa-twitter"></a>
+                <a href="#" class="fa fa-instagram"></a>
+                <a href="#" class="fa fa-linkedin"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="p1.png" alt="">
+            <h3>john david</h3>
+            <span>expert doctors</span>
+            <div class="share">
+                <a href="#" class="fa fa-facebook"></a>
+                <a href="#" class="fa fa-twitter"></a>
+                <a href="#" class="fa fa-instagram"></a>
+                <a href="#" class="fa fa-linkedin"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="p1.png" alt="">
+            <h3>john david</h3>
+            <span>expert doctors</span>
+            <div class="share">
+                <a href="#" class="fa fa-facebook"></a>
+                <a href="#" class="fa fa-twitter"></a>
+                <a href="#" class="fa fa-instagram"></a>
+                <a href="#" class="fa fa-linkedin"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="p1.png" alt="">
+            <h3>john david</h3>
+            <span>expert doctors</span>
+            <div class="share">
+                <a href="#" class="fa fa-facebook"></a>
+                <a href="#" class="fa fa-twitter"></a>
+                <a href="#" class="fa fa-instagram"></a>
+                <a href="#" class="fa fa-linkedin"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="p1.png" alt="">
+            <h3>john david</h3>
+            <span>expert doctors</span>
+            <div class="share">
+                <a href="#" class="fa fa-facebook"></a>
+                <a href="#" class="fa fa-twitter"></a>
+                <a href="#" class="fa fa-instagram"></a>
+                <a href="#" class="fa fa-linkedin"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="p1.png" alt="">
+            <h3>john david</h3>
+            <span>expert doctors</span>
+            <div class="share">
+                <a href="#" class="fa fa-facebook"></a>
+                <a href="#" class="fa fa-twitter"></a>
+                <a href="#" class="fa fa-instagram"></a>
+                <a href="#" class="fa fa-linkedin"></a>
+            </div>
+        </div>
+
+
+        </div>
+    
+    </section>
+
+        <!-- doctor section ends -->
+
+        <!-- boooking section stats -->
+
+    <section class="book" id="book">
+
+        <h1 class="heading"> book <span>now</span> </h1>
+
+        <div class="row">
+            
+            <div class="image">
+                <img src="./pictures/doc3.jpg" alt="">
+            </div>
+
+            <form action="">
+                <h3>book appiontment</h3>
+                <input type="text" placeholder="your name" class="box">
+                <input type="number" placeholder="your number" class="box">
+                <input type="email" placeholder="your email" class="box">
+                <input type="date"  class="box">
+                <input type="submit" value="book now" class="btn">
+            </form>
+               
+        
+        </div>
+
+    </section>
+
+        <!-- booking section ends -->
+
+
+    <!-- custom js file link -->
+    <script src="js/script.js"></script>
+</body>
+</html>
